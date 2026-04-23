@@ -142,7 +142,7 @@ async def delete_item(item_id: str = Path(..., description="MongoDB ObjectId")):
     
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Item not found")
-    return PetResponse(id=item_id, name="", price=0.0)
+    return PetResponse(id=item_id, name="", age=0, breed="")
 
 
 @app.get("/")
